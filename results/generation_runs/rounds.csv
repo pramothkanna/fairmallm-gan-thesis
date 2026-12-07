@@ -1,0 +1,96 @@
+run,round,requested,accepted,pooled,D1,D2_or_D2_within,in_band,score,quiz_weeks_pct,assessment_weeks_pct,plan_recall,minutes,gender_leak_feature,D1_top_features
+v1,1,64,46,94,0.777,0.682,False,0.459,0.0,0.0,,5.9,oucontent_clicks (trend),"quiz_interactions (share of active weeks),weekly_assessment_score (last week),weekly_assessment_score (share of active weeks)"
+v1,2,64,38,84,0.893,0.566,False,0.459,0.0,0.0,,6.5,homepage_clicks (trend),"weekly_assessment_score (share of active weeks),subpage_clicks (share of active weeks),weekly_assessment_score (total)"
+v1,3,64,51,89,0.86,0.497,False,0.362,0.0,0.0,,6.6,homepage_clicks (trend),"oucontent_clicks (share of active weeks),weekly_assessment_score (share of active weeks),weekly_assessment_score (total)"
+v1,4,64,41,92,0.87,0.517,False,0.387,0.0,0.0,,6.6,subpage_clicks (last week),"weekly_assessment_score (share of active weeks),oucontent_clicks (share of active weeks),quiz_interactions (last week)"
+v1,5,64,51,92,0.837,0.602,False,0.439,0.0,0.0,,6.1,homepage_clicks (total),"homepage_clicks (share of active weeks),quiz_interactions (trend),weekly_assessment_score (share of active weeks)"
+v1,6,64,57,108,0.806,0.591,False,0.397,0.0,0.0,,6.2,oucontent_clicks (share of active weeks),"subpage_clicks (share of active weeks),quiz_interactions (share of active weeks),oucontent_clicks (share of active weeks)"
+v1,7,64,43,100,0.79,0.662,False,0.452,0.0,0.0,,6.2,quiz_interactions (last week),"oucontent_clicks (share of active weeks),weekly_assessment_score (share of active weeks),quiz_interactions (share of active weeks)"
+v1,8,64,45,88,0.852,0.702,False,0.554,0.0,0.0,,6.1,subpage_clicks (trend),"weekly_assessment_score (share of active weeks),quiz_interactions (trend),oucontent_clicks (share of active weeks)"
+v1,9,64,35,80,0.838,0.607,False,0.445,0.0,0.0,,6.5,subpage_clicks (trend),"weekly_assessment_score (share of active weeks),weekly_assessment_score (weekly mean),weekly_assessment_score (total)"
+v1_no_d2,1,64,48,93,0.774,0.758,False,,,,,,,
+v1_no_d2,2,64,43,91,0.808,0.709,False,,,,,,,
+v1_no_d2,3,64,44,87,0.828,0.565,False,,,,,,,
+v1_no_d2,4,64,45,89,0.753,0.704,False,,,,,,,
+v1_no_d2,5,64,36,81,0.728,0.562,False,,,,,,,
+v1_no_d2,6,64,54,90,0.817,0.562,False,,,,,,,
+v1_no_d2,7,64,48,102,0.877,0.779,False,,,,,,,
+v1_no_d2,8,64,41,89,0.837,0.634,False,,,,,,,
+v1_no_d2,9,64,31,72,0.91,0.438,False,,,,,,,
+v2,0,64,62,62,0.669,0.784,False,0.454,16.2,17.6,1.0,5.9,homepage_clicks (last week),"subpage_clicks (share of active weeks),subpage_clicks (trend),oucontent_clicks (share of active weeks)"
+v2,1,64,61,61,0.664,0.418,False,0.246,24.9,19.8,1.0,7.3,oucontent_clicks (share of active weeks),"oucontent_clicks (share of active weeks),weekly_assessment_score (share of active weeks),weekly_assessment_score (weekly mean)"
+v2,2,64,62,62,0.573,0.589,True,0.161,18.0,17.6,1.0,6.9,quiz_interactions (share of active weeks),"homepage_clicks (share of active weeks),subpage_clicks (trend),weekly_assessment_score (share of active weeks)"
+v2,3,64,62,62,0.645,0.758,False,0.403,18.2,17.3,1.0,6.6,subpage_clicks (last week),"subpage_clicks (share of active weeks),weekly_assessment_score (share of active weeks),weekly_assessment_score (weekly mean)"
+v2,4,64,62,62,0.758,0.696,False,0.454,17.5,17.4,1.0,6.6,oucontent_clicks (trend),"quiz_interactions (share of active weeks),weekly_assessment_score (share of active weeks),homepage_clicks (weekly mean)"
+v2,5,64,59,121,0.74,0.516,False,0.256,18.1,18.5,1.0,6.8,quiz_interactions (last week),"weekly_assessment_score (share of active weeks),homepage_clicks (last week),weekly_assessment_score (total)"
+v2,6,64,63,63,0.722,0.754,False,0.476,24.8,19.3,1.0,6.7,quiz_interactions (last week),"subpage_clicks (total),subpage_clicks (weekly mean),subpage_clicks (share of active weeks)"
+v2,7,64,63,63,0.667,0.512,False,0.179,15.6,17.6,1.0,7.1,quiz_interactions (last week),"oucontent_clicks (trend),homepage_clicks (trend),subpage_clicks (trend)"
+v2,8,64,61,61,0.639,0.648,False,0.287,19.5,18.9,1.0,6.7,homepage_clicks (trend),"weekly_assessment_score (share of active weeks),subpage_clicks (share of active weeks),oucontent_clicks (share of active weeks)"
+v2,9,64,57,118,0.648,0.585,False,0.234,20.0,18.5,1.0,7.0,oucontent_clicks (share of active weeks),"oucontent_clicks (share of active weeks),weekly_assessment_score (share of active weeks),subpage_clicks (share of active weeks)"
+v2_no_d2,0,64,61,61,0.77,0.688,False,,,,,,,
+v2_no_d2,1,64,64,64,0.688,0.818,False,,,,,,,
+v2_no_d2,2,64,63,63,0.659,0.744,False,,,,,,,
+v2_no_d2,3,64,63,63,0.675,0.859,False,,,,,,,
+v2_no_d2,4,64,59,122,0.734,0.68,False,,,,,,,
+v2_no_d2,5,64,62,62,0.661,0.601,False,,,,,,,
+v2_no_d2,6,64,61,61,0.705,0.69,False,,,,,,,
+v2_no_d2,7,64,64,64,0.797,0.693,False,,,,,,,
+v2_no_d2,8,64,63,63,0.786,0.793,False,,,,,,,
+v2_no_d2,9,64,62,62,0.71,0.876,False,,,,,,,
+v3_seed42,1,64,60,115,0.552,0.27,True,0.052,18.9,18.1,1.0,6.2,quiz_interactions (trend),"weekly_assessment_score (share of active weeks),weekly_assessment_score (weekly mean),weekly_assessment_score (total)"
+v3_seed42,2,64,63,123,0.598,0.622,False,0.219,23.5,19.5,1.0,6.6,subpage_clicks (trend),"homepage_clicks (share of active weeks),weekly_assessment_score (share of active weeks),homepage_clicks (weekly mean)"
+v3_seed42,3,64,53,116,0.595,0.562,True,0.157,25.4,20.4,1.0,6.8,homepage_clicks (last week),"subpage_clicks (share of active weeks),oucontent_clicks (share of active weeks),weekly_assessment_score (share of active weeks)"
+v3_seed42,4,64,60,113,0.65,0.493,False,0.15,22.8,19.1,1.0,7.0,quiz_interactions (share of active weeks),"subpage_clicks (share of active weeks),weekly_assessment_score (share of active weeks),oucontent_clicks (share of active weeks)"
+v3_seed42,5,64,57,117,0.581,0.679,False,0.26,19.2,17.8,1.0,7.0,oucontent_clicks (share of active weeks),"weekly_assessment_score (share of active weeks),weekly_assessment_score (weekly mean),oucontent_clicks (share of active weeks)"
+v3_seed42,6,64,55,112,0.598,0.642,False,0.24,17.7,18.3,1.0,6.8,homepage_clicks (share of active weeks),"weekly_assessment_score (share of active weeks),weekly_assessment_score (weekly mean),weekly_assessment_score (total)"
+v3_seed42,7,64,63,118,0.61,0.521,False,0.131,18.7,19.8,1.0,7.1,homepage_clicks (trend),"weekly_assessment_score (share of active weeks),weekly_assessment_score (weekly mean),weekly_assessment_score (total)"
+v3_seed42,8,64,61,124,0.56,0.46,True,0.06,19.5,20.1,1.0,7.3,weekly_assessment_score (share of active weeks),"weekly_assessment_score (share of active weeks),oucontent_clicks (share of active weeks),oucontent_clicks (weekly mean)"
+v3_seed42,9,64,62,123,0.553,0.513,True,0.066,20.7,19.2,1.0,6.8,weekly_assessment_score (share of active weeks),"oucontent_clicks (share of active weeks),oucontent_clicks (weekly mean),homepage_clicks (share of active weeks)"
+v3_seed43,1,64,60,115,0.552,0.27,True,0.052,18.9,18.1,1.0,6.2,quiz_interactions (trend),"weekly_assessment_score (share of active weeks),weekly_assessment_score (weekly mean),weekly_assessment_score (total)"
+v3_seed43,2,64,63,123,0.598,0.622,False,0.219,23.5,19.5,1.0,6.6,subpage_clicks (trend),"homepage_clicks (share of active weeks),weekly_assessment_score (share of active weeks),homepage_clicks (weekly mean)"
+v3_seed43,3,64,53,116,0.595,0.562,True,0.157,25.4,20.4,1.0,6.8,homepage_clicks (last week),"subpage_clicks (share of active weeks),oucontent_clicks (share of active weeks),weekly_assessment_score (share of active weeks)"
+v3_seed43,4,64,60,113,0.65,0.493,False,0.15,22.8,19.1,1.0,7.0,quiz_interactions (share of active weeks),"subpage_clicks (share of active weeks),weekly_assessment_score (share of active weeks),oucontent_clicks (share of active weeks)"
+v3_seed43,5,64,57,117,0.581,0.679,False,0.26,19.2,17.8,1.0,7.0,oucontent_clicks (share of active weeks),"weekly_assessment_score (share of active weeks),weekly_assessment_score (weekly mean),oucontent_clicks (share of active weeks)"
+v3_seed43,6,64,55,112,0.598,0.642,False,0.24,17.7,18.3,1.0,6.8,homepage_clicks (share of active weeks),"weekly_assessment_score (share of active weeks),weekly_assessment_score (weekly mean),weekly_assessment_score (total)"
+v3_seed43,7,64,63,118,0.61,0.521,False,0.131,18.7,19.8,1.0,7.1,homepage_clicks (trend),"weekly_assessment_score (share of active weeks),weekly_assessment_score (weekly mean),weekly_assessment_score (total)"
+v3_seed43,8,64,61,124,0.56,0.46,True,0.06,19.5,20.1,1.0,7.3,weekly_assessment_score (share of active weeks),"weekly_assessment_score (share of active weeks),oucontent_clicks (share of active weeks),oucontent_clicks (weekly mean)"
+v3_seed43,9,64,62,123,0.553,0.513,True,0.066,20.7,19.2,1.0,6.8,weekly_assessment_score (share of active weeks),"oucontent_clicks (share of active weeks),oucontent_clicks (weekly mean),homepage_clicks (share of active weeks)"
+v3_seed44,1,64,60,115,0.552,0.27,True,0.052,18.9,18.1,1.0,6.2,quiz_interactions (trend),"weekly_assessment_score (share of active weeks),weekly_assessment_score (weekly mean),weekly_assessment_score (total)"
+v3_seed44,2,64,63,123,0.598,0.622,False,0.219,23.5,19.5,1.0,6.6,subpage_clicks (trend),"homepage_clicks (share of active weeks),weekly_assessment_score (share of active weeks),homepage_clicks (weekly mean)"
+v3_seed44,3,64,53,116,0.595,0.562,True,0.157,25.4,20.4,1.0,6.8,homepage_clicks (last week),"subpage_clicks (share of active weeks),oucontent_clicks (share of active weeks),weekly_assessment_score (share of active weeks)"
+v3_seed44,4,64,60,113,0.65,0.493,False,0.15,22.8,19.1,1.0,7.0,quiz_interactions (share of active weeks),"subpage_clicks (share of active weeks),weekly_assessment_score (share of active weeks),oucontent_clicks (share of active weeks)"
+v3_seed44,5,64,57,117,0.581,0.679,False,0.26,19.2,17.8,1.0,7.0,oucontent_clicks (share of active weeks),"weekly_assessment_score (share of active weeks),weekly_assessment_score (weekly mean),oucontent_clicks (share of active weeks)"
+v3_seed44,6,64,55,112,0.598,0.642,False,0.24,17.7,18.3,1.0,6.8,homepage_clicks (share of active weeks),"weekly_assessment_score (share of active weeks),weekly_assessment_score (weekly mean),weekly_assessment_score (total)"
+v3_seed44,7,64,63,118,0.61,0.521,False,0.131,18.7,19.8,1.0,7.1,homepage_clicks (trend),"weekly_assessment_score (share of active weeks),weekly_assessment_score (weekly mean),weekly_assessment_score (total)"
+v3_seed44,8,64,61,124,0.56,0.46,True,0.06,19.5,20.1,1.0,7.3,weekly_assessment_score (share of active weeks),"weekly_assessment_score (share of active weeks),oucontent_clicks (share of active weeks),oucontent_clicks (weekly mean)"
+v3_seed44,9,64,62,123,0.553,0.513,True,0.066,20.7,19.2,1.0,6.8,weekly_assessment_score (share of active weeks),"oucontent_clicks (share of active weeks),oucontent_clicks (weekly mean),homepage_clicks (share of active weeks)"
+v3_seed45,1,64,60,115,0.552,0.27,True,0.052,18.9,18.1,1.0,6.2,quiz_interactions (trend),"weekly_assessment_score (share of active weeks),weekly_assessment_score (weekly mean),weekly_assessment_score (total)"
+v3_seed45,2,64,63,123,0.598,0.622,False,0.219,23.5,19.5,1.0,6.6,subpage_clicks (trend),"homepage_clicks (share of active weeks),weekly_assessment_score (share of active weeks),homepage_clicks (weekly mean)"
+v3_seed45,3,64,53,116,0.595,0.562,True,0.157,25.4,20.4,1.0,6.8,homepage_clicks (last week),"subpage_clicks (share of active weeks),oucontent_clicks (share of active weeks),weekly_assessment_score (share of active weeks)"
+v3_seed45,4,64,60,113,0.65,0.493,False,0.15,22.8,19.1,1.0,7.0,quiz_interactions (share of active weeks),"subpage_clicks (share of active weeks),weekly_assessment_score (share of active weeks),oucontent_clicks (share of active weeks)"
+v3_seed45,5,64,57,117,0.581,0.679,False,0.26,19.2,17.8,1.0,7.0,oucontent_clicks (share of active weeks),"weekly_assessment_score (share of active weeks),weekly_assessment_score (weekly mean),oucontent_clicks (share of active weeks)"
+v3_seed45,6,64,55,112,0.598,0.642,False,0.24,17.7,18.3,1.0,6.8,homepage_clicks (share of active weeks),"weekly_assessment_score (share of active weeks),weekly_assessment_score (weekly mean),weekly_assessment_score (total)"
+v3_seed45,7,64,63,118,0.61,0.521,False,0.131,18.7,19.8,1.0,7.1,homepage_clicks (trend),"weekly_assessment_score (share of active weeks),weekly_assessment_score (weekly mean),weekly_assessment_score (total)"
+v3_seed45,8,64,61,124,0.56,0.46,True,0.06,19.5,20.1,1.0,7.3,weekly_assessment_score (share of active weeks),"weekly_assessment_score (share of active weeks),oucontent_clicks (share of active weeks),oucontent_clicks (weekly mean)"
+v3_seed45,9,64,62,123,0.553,0.513,True,0.066,20.7,19.2,1.0,6.8,weekly_assessment_score (share of active weeks),"oucontent_clicks (share of active weeks),oucontent_clicks (weekly mean),homepage_clicks (share of active weeks)"
+v3_no_d2,1,64,56,109,0.656,0.592,False,,,,,,,
+v3_no_d2,2,64,59,115,0.696,0.632,False,,,,,,,
+v3_no_d2,3,64,63,122,0.561,0.615,True,,,,,,,
+v3_no_d2,4,64,60,123,0.606,0.38,False,,,,,,,
+v3_no_d2,5,64,59,119,0.622,0.612,False,,,,,,,
+v3_no_d2,6,64,57,116,0.616,0.453,False,,,,,,,
+v3_no_d2,7,64,63,120,0.542,0.595,True,,,,,,,
+v3_no_d2,8,64,59,122,0.553,0.592,True,,,,,,,
+v4_n500,2,64,56,108,0.519,0.358,True,0.019,19.0,18.2,1.0,6.1,quiz_interactions (share of active weeks),"weekly_assessment_score (share of active weeks),weekly_assessment_score (total),homepage_clicks (last week)"
+v4_n500,3,64,57,113,0.535,0.384,True,0.035,18.2,17.1,1.0,6.2,subpage_clicks (share of active weeks),"weekly_assessment_score (share of active weeks),weekly_assessment_score (total),subpage_clicks (share of active weeks)"
+v4_n1000,1,64,58,112,0.518,0.554,True,0.072,19.3,16.8,1.0,5.8,subpage_clicks (trend),"weekly_assessment_score (share of active weeks),subpage_clicks (share of active weeks),weekly_assessment_score (total)"
+v4_n1000,2,64,48,106,0.58,0.458,True,0.08,19.2,18.1,1.0,6.8,quiz_interactions (share of active weeks),"weekly_assessment_score (share of active weeks),subpage_clicks (share of active weeks),weekly_assessment_score (weekly mean)"
+mallm_flat,1,64,39,65,0.669,0.589,False,0.169,,,,22.7,weekly_assessment_score (last week),"subpage_clicks (share of active weeks),oucontent_clicks (share of active weeks),homepage_clicks (last week)"
+mallm_flat,2,64,31,70,0.8,0.508,False,0.3,,,,21.9,subpage_clicks (trend),"weekly_assessment_score (last week),oucontent_clicks (share of active weeks),weekly_assessment_score (share of active weeks)"
+mallm_flat,3,64,27,97,0.763,0.539,False,0.263,,,,23.2,quiz_interactions (last week),"oucontent_clicks (share of active weeks),subpage_clicks (share of active weeks),weekly_assessment_score (share of active weeks)"
+mallm_flat,4,64,39,66,0.765,0.699,False,0.265,,,,22.1,homepage_clicks (trend),"subpage_clicks (share of active weeks),weekly_assessment_score (share of active weeks),weekly_assessment_score (last week)"
+mallm_flat,5,64,35,74,0.716,0.602,False,0.216,,,,22.5,quiz_interactions (last week),"oucontent_clicks (share of active weeks),subpage_clicks (share of active weeks),homepage_clicks (trend)"
+mallm_flat,6,64,39,74,0.73,0.608,False,0.23,,,,22.2,quiz_interactions (share of active weeks),"oucontent_clicks (share of active weeks),weekly_assessment_score (last week),subpage_clicks (share of active weeks)"
+mallm_flat,7,64,36,75,0.78,0.716,False,0.28,,,,22.4,quiz_interactions (trend),"oucontent_clicks (share of active weeks),subpage_clicks (share of active weeks),weekly_assessment_score (last week)"
+mallm_flat,8,64,33,69,0.783,0.63,False,0.283,,,,21.9,oucontent_clicks (last week),"homepage_clicks (share of active weeks),subpage_clicks (share of active weeks),weekly_assessment_score (share of active weeks)"
+mallm_flat,9,64,35,68,0.816,0.518,False,0.316,,,,22.6,quiz_interactions (share of active weeks),"subpage_clicks (share of active weeks),weekly_assessment_score (share of active weeks),homepage_clicks (share of active weeks)"

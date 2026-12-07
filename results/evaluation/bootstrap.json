@@ -1,5 +1,5 @@
 {
- "TSTR v4_3 vs TSTR v3": {
+ "TSTR v2 vs TSTR v1": {
   "auc": {
    "diff": 0.03520151506266664,
    "lo": 0.029434776520088836,
@@ -26,7 +26,7 @@
    "hi": 0.057154525244701326
   }
  },
- "TSTR v3 vs TSTR ctgan": {
+ "TSTR v1 vs TSTR ctgan": {
   "auc": {
    "diff": -0.037544559686046926,
    "lo": -0.0458820548133405,
@@ -53,7 +53,7 @@
    "hi": -0.00013998392808444238
   }
  },
- "TSTR v3 vs TSTR mallm_flat": {
+ "TSTR v1 vs TSTR mallm_flat": {
   "auc": {
    "diff": -0.024081931753068553,
    "lo": -0.03245934640949953,
@@ -80,7 +80,7 @@
    "hi": 0.034805156076394436
   }
  },
- "TSTR v3 vs TRTR-n (real n=2000)": {
+ "TSTR v1 vs TRTR-n (real n=2000)": {
   "auc": {
    "diff": -0.0733195934459445,
    "lo": -0.08347192413545042,
@@ -107,7 +107,7 @@
    "hi": 0.03316964226761141
   }
  },
- "TSTR v4_3 vs TSTR ctgan": {
+ "TSTR v2 vs TSTR ctgan": {
   "auc": {
    "diff": -0.00234304462338028,
    "lo": -0.00613443308503466,
@@ -134,7 +134,7 @@
    "hi": 0.012582244956925932
   }
  },
- "TSTR v4_3 vs TSTR mallm_flat": {
+ "TSTR v2 vs TSTR mallm_flat": {
   "auc": {
    "diff": 0.011119583309598087,
    "lo": 0.006399148100119312,
@@ -161,7 +161,7 @@
    "hi": 0.05028104922974042
   }
  },
- "TSTR v4_3 vs TRTR-n (real n=2000)": {
+ "TSTR v2 vs TRTR-n (real n=2000)": {
   "auc": {
    "diff": -0.038118078383277874,
    "lo": -0.04503118113288039,
@@ -188,7 +188,7 @@
    "hi": 0.05501218450555594
   }
  },
- "TSTR v6_1 vs TSTR v4_3": {
+ "TSTR v3 vs TSTR v2": {
   "auc": {
    "diff": 0.04646146283953968,
    "lo": 0.0373932193147943,
@@ -215,7 +215,7 @@
    "hi": 0.03721172570265126
   }
  },
- "TSTR v6_1 vs TSTR ctgan_module": {
+ "TSTR v3 vs TSTR ctgan_module": {
   "auc": {
    "diff": 0.07702765586238249,
    "lo": 0.06443231433731758,
@@ -242,7 +242,7 @@
    "hi": 0.03951065831839369
   }
  },
- "TSTR v6_1 +mod vs TSTR ctgan_module +mod": {
+ "TSTR v3 +mod vs TSTR ctgan_module +mod": {
   "auc": {
    "diff": 0.08666513976430062,
    "lo": 0.07475658038764978,
@@ -269,7 +269,7 @@
    "hi": 0.02115280531157218
   }
  },
- "TSTR v6_1 vs TSTR ctgan": {
+ "TSTR v3 vs TSTR ctgan": {
   "auc": {
    "diff": 0.044118418216159395,
    "lo": 0.03510395619087835,
@@ -296,7 +296,7 @@
    "hi": 0.017709045814759163
   }
  },
- "TSTR v6_1 vs TSTR mallm_flat": {
+ "TSTR v3 vs TSTR mallm_flat": {
   "auc": {
    "diff": 0.05758104614913777,
    "lo": 0.04776843586401307,
@@ -323,7 +323,7 @@
    "hi": 0.050949362229836294
   }
  },
- "TSTR v6_1 vs TRTR-n (real n=2000)": {
+ "TSTR v3 vs TRTR-n (real n=2000)": {
   "auc": {
    "diff": 0.008343384456261808,
    "lo": 0.0025150383729126147,
@@ -350,7 +350,7 @@
    "hi": 0.02888203367512635
   }
  },
- "TSTR v6_1 +mod vs TRTR-n (real n=2000) +mod": {
+ "TSTR v3 +mod vs TRTR-n (real n=2000) +mod": {
   "auc": {
    "diff": 0.014878004686733844,
    "lo": 0.008255665324089338,
@@ -404,7 +404,7 @@
    "hi": 0.007163869114515149
   }
  },
- "TSTR v4_3 vs TSTR v4_3_no_d2": {
+ "TSTR v2 vs TSTR v2_no_d2": {
   "auc": {
    "diff": -0.01587345025594973,
    "lo": -0.019840799324913817,
@@ -431,7 +431,7 @@
    "hi": 0.029751645775053265
   }
  },
- "TSTR v3 vs TSTR v3_no_d2": {
+ "TSTR v1 vs TSTR v1_no_d2": {
   "auc": {
    "diff": -0.006394464661289655,
    "lo": -0.009556740782068118,
@@ -458,7 +458,7 @@
    "hi": 0.005572464147379693
   }
  },
- "TSTR v6_1_generator_only vs TSTR v6_1_no_d2": {
+ "TSTR v3_generator_only vs TSTR v3_no_d2": {
   "auc": {
    "diff": 0.01698449929241042,
    "lo": 0.009834959058096051,
@@ -485,7 +485,7 @@
    "hi": 0.06364728990448504
   }
  },
- "TSTR v6_1 vs TSTR v6_1_calibration_only": {
+ "TSTR v3 vs TSTR v3_calibration_only": {
   "auc": {
    "diff": 0.010871944631534035,
    "lo": 0.002864423294943583,
@@ -512,7 +512,7 @@
    "hi": 0.04762705274200258
   }
  },
- "TSTR v6_1 vs TSTR v6_1_generator_only": {
+ "TSTR v3 vs TSTR v3_generator_only": {
   "auc": {
    "diff": 0.006433509560557274,
    "lo": 0.0005187247359244223,
@@ -539,7 +539,7 @@
    "hi": 0.021045161759717452
   }
  },
- "TSTR v6_1 vs TSTR v6_1_no_d2": {
+ "TSTR v3 vs TSTR v3_no_d2": {
   "auc": {
    "diff": 0.023418008852967687,
    "lo": 0.013393398864952652,

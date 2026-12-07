@@ -40,8 +40,8 @@ Released synthetic students (training students only were used to make them). Eac
 
 | Folder | Data set |
 | --- | --- |
-| `v3/`, `v4_3/`, `v6_1/` | proposed model at the three full-data stages (2,000 students each) |
-| `v7_n500/`, `v7_n1000/` | final version, generator and post-generation stage saw only 500 / 1,000 real students |
+| `v1/`, `v2/`, `v3/` | proposed model at the three full-data stages (v1, v2: 1,999 students; v3: 2,000) |
+| `v4_n500/`, `v4_n1000/` | final version, generator and post-generation stage saw only 500 / 1,000 real students |
 | `baselines/ctgan`, `baselines/ctgan_module`, `baselines/mallm_flat` | baselines trained on all training students (MALLM-GAN: 623 accepted students) |
-| `baselines/ctgan_n500` ... `ctgan_module_n1000` | CTGAN baselines trained on the same 500 / 1,000 real students as v7 |
-| `ablation/` | the same generators without D2, without the post-generation stage, or with calibration only |
+| `baselines/ctgan_n500` ... `ctgan_module_n1000` | CTGAN baselines trained on the same 500 / 1,000 real students as v4 |
+| `ablation/` | `v1_no_d2`, `v2_no_d2`, `v3_no_d2` (generators without D2, label parity and the fairness rule), `v3_generator_only` (raw output of the v3 run with seed 42), `v3_calibration_only`, `v4_n500_raw`, `v4_n500_calib`, `v4_n1000_raw`, `v4_n1000_calib` |

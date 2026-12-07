@@ -1,10 +1,10 @@
 # -*- coding: utf-8 -*-
 """Builds self-contained Kaggle notebooks for the FairMALLM-GAN generator (GPU part).
 
-  generate_full.ipynb   : full training data (v6.1 setting), 2,600 students per run; the released v6.1 set is
+  generate_full.ipynb   : full training data (v3 setting), 2,600 students per run; the released v3 set is
                           selected from four such runs (generation seeds 42-45) by src/postprocess.py
-  generate_n500.ipynb   : data-scarce setting (v7), the generator sees only 500 real training students, 4,000 students
-  generate_n1000.ipynb  : data-scarce setting (v7), 1,000 real training students, 4,000 students
+  generate_n500.ipynb   : data-scarce setting (v4), the generator sees only 500 real training students, 4,000 students
+  generate_n1000.ipynb  : data-scarce setting (v4), 1,000 real training students, 4,000 students
 
 Each notebook embeds src/common.py, src/fixed_split.py, src/real_pool.py and src/fair_mallm_gan.py.
 Kaggle settings: Accelerator GPU T4 x2, Internet on, input dataset with data/oulad_processed (X_seq.npy etc.).

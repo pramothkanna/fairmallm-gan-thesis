@@ -26,15 +26,14 @@
   "use_data_card": true,
   "use_optimizer_llm": "auto",
   "n_synthetic": 2000,
-  "zero_cap_margin": 0.01,
+  "zero_cap_margin": 0.03,
   "copy_quantile": 0.01,
   "time_budget_h": 10.0,
   "train_budget_frac": 0.35,
   "seed": 42,
-  "activity_plan": true,
-  "plan_min_recall": 0.5,
-  "active_shot_frac": 0.5,
-  "plan_mode": "constrained",
   "fmt": "temporal",
-  "optimizer": false
+  "optimizer": false,
+  "activity_plan": false,
+  "module_aware": false,
+  "activity_first": false
 }

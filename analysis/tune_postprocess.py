@@ -6,7 +6,7 @@ For every setting of the grid the released set (n students) is built from the po
    among settings whose AUC (mean of seq and +mod) is at most 0.005 below the calibration-only set,
    take the one with the smallest mean |SPD within| + |EOD within| (seq and +mod).
 Writes tune.csv and tune.json (chosen setting). CPU, about 10-20 min.
---n_real k tunes (and scores the GRUs) on the stratified pool of k real training students only (v7).
+--n_real k tunes (and scores the GRUs) on the stratified pool of k real training students only (v4).
 python tune_postprocess.py --data_dir <oulad_processed> --pool run1=<dir> run2=<dir> ... --n 2000 --out <dir>
 """
 import argparse, itertools, json, os, sys, time
@@ -43,13 +43,13 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--data_dir", required=True); ap.add_argument("--pool", nargs="+", required=True)
     ap.add_argument("--n", type=int, default=2000); ap.add_argument("--out", required=True)
-    ap.add_argument("--n_real", type=int, default=0, help="v7: tune on this stratified real pool only (0 = all)")
+    ap.add_argument("--n_real", type=int, default=0, help="v4: tune on this stratified real pool only (0 = all)")
     a = ap.parse_args()
     os.makedirs(a.out, exist_ok=True)
     d = load_real(a.data_dir); tr, _, _ = get_split(d, "active", 42)
     if a.n_real:
         tr = scarce_pool(d, tr, a.n_real, POOL_SEED)
-        print(f"[tune] v7 data-scarce: {len(tr)} real training students")
+        print(f"[tune] v4 data-scarce: {len(tr)} real training students")
     d["G"] = module_index(d["static"]["code_module"].values)
     sc = E.Scaler().fit(d["X"][tr], d["mask"][tr])
     X, M, S, y, G, src, names = P.load_pool(dict(s.split("=", 1) for s in a.pool))

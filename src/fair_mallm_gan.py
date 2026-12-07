@@ -9,19 +9,19 @@ Their results are turned into short numeric feedback sentences and put into the 
 (prompt optimisation, no fine-tuning). The converged prompt generates the final students.
 
 Components and the version that introduced them (all switchable in Config):
-  v3   conditioned header slots <S=..;Y=..;W=..> with label parity, compact weekly serialisation,
+  v1   conditioned header slots <S=..;Y=..;W=..> with label parity, compact weekly serialisation,
        batched generation, few-shot examples per gender x label cell, data card, numeric D1/D2 feedback,
        rejection filters (near-copies of real students, duplicates, gender-swapped twins, wrong length,
        excess all-zero students), modes full | no_fair | mallm_flat, time budget with checkpoint/resume
-  v4.3 activity plan: every requested student gets the quiz/assessment weeks (and digit counts) of a real
+  v2 activity plan: every requested student gets the quiz/assessment weeks (and digit counts) of a real
        training student with the same label (drawn regardless of gender); a logits processor
        (PlanConstraint) enforces the plan while decoding; the LLM still writes every value
        (activity_plan=True, plan_mode="constrained")
-  v6.1 module awareness: one module per prompt, module data card, module-matched examples and plan donors,
+  v3 module awareness: one module per prompt, module data card, module-matched examples and plan donors,
        activity-first week order qz,sc,hp,sp,oc, D1 against a module-matched real sample, D2 between women and
        men of the same module, final generation balanced over module x gender x label
        (module_aware=True, activity_first=True); the post-generation stage is src/postprocess.py
-  v7   split_seed: the frozen split is always used, whatever the generation seed;
+  v4   split_seed: the frozen split is always used, whatever the generation seed;
        n_real: the generator sees only a stratified pool of n_real real training students
        (src/real_pool.py): examples, plan donors, data card, module cards, D1/D2 references, novelty filter
 
@@ -52,7 +52,7 @@ from common import (FEATURES, TAGS, SCORE_IDX, T_WEEKS, STATS, MODULES, load_rea
                     flat_log, save_json, module_index, module_onehot)
 from real_pool import scarce_pool, pool_summary, POOL_SEED
 
-# v6.1: activity-first order of the five values inside a week (indices into FEATURES/TAGS)
+# v3: activity-first order of the five values inside a week (indices into FEATURES/TAGS)
 ORDER = [3, 4, 0, 1, 2]                    # qz, sc, hp, sp, oc
 WEEK_ORDER = list(ORDER)                   # set by set_week_order(cfg.activity_first)
 
@@ -101,7 +101,7 @@ class Config:
     max_rounds: int = 10
     min_rounds: int = 3
     pool_rounds: int = 3              # max rounds pooled for scoring
-    min_eval_rows: int = 100            # v6.1: 100 (v4.3: 60) - D2 inside modules needs more rows
+    min_eval_rows: int = 100            # v3: 100 (v2: 60) - D2 inside modules needs more rows
     tol_d1: float = 0.10
     tol_d2: float = 0.10
     patience: int = 2
@@ -112,24 +112,24 @@ class Config:
 
     # ---- final data ----
     n_synthetic: int = 2000
-    zero_cap_margin: float = 0.01     # all-zero share may exceed real share by this (v3: 0.03)
+    zero_cap_margin: float = 0.01     # all-zero share may exceed real share by this (v1: 0.03)
     copy_quantile: float = 0.01       # novelty threshold = this quantile of real-real NN distance
     time_budget_h: float = 10.5       # whole run (Kaggle kills at 12 h)
     train_budget_frac: float = 0.35   # share of the budget the adversarial loop may use
     seed: int = 42                    # generation seed (random draws of the generator only)
-    split_seed: int = 42              # v7: frozen split, independent of the generation seed
-    n_real: int = 0                   # v7: 0 = all training students; e.g. 500 = data-scarce pool
-    pool_seed: int = POOL_SEED        # v7: seed of the stratified real pool (fixed for all methods)
+    split_seed: int = 42              # v4: frozen split, independent of the generation seed
+    n_real: int = 0                   # v4: 0 = all training students; e.g. 500 = data-scarce pool
+    pool_seed: int = POOL_SEED        # v4: seed of the stratified real pool (fixed for all methods)
 
-    # ---- v4.3 realism additions ----
+    # ---- v2 realism additions ----
     activity_plan: bool = True        # qz/sc week plan per requested student (temporal modes only)
     plan_min_recall: float = 0.5      # reject students that fill < this share of planned qz/sc weeks
     active_shot_frac: float = 0.5     # share of few-shot examples with quiz/assessment activity
     plan_mode: str = "constrained"    # constrained (decoder enforces plan) | template | text
 
-    # ---- v6.1 module awareness ----
+    # ---- v3 module awareness ----
     module_aware: bool = True         # one module per prompt, module card, module donors/shots
-    activity_first: bool = True       # week order qz,sc,hp,sp,oc (False -> v4.3 order)
+    activity_first: bool = True       # week order qz,sc,hp,sp,oc (False -> v2 order)
     module_feedback_lines: int = 2    # per-module realism lines in the guidance
 
     # derived (filled by resolve())
@@ -241,10 +241,10 @@ def plan_token_ids(tok):
 
 
 class PlanConstraint:
-    """Logits processor for plan-constrained decoding (introduced in v4.3, generalised in v6.1). Tracks the
+    """Logits processor for plan-constrained decoding (introduced in v2, generalised in v3). Tracks the
     text each sequence has generated; inside week w of the k-th student (k = number of
     headers written so far) it forces the qz field and the sc field (positions from
-    WEEK_ORDER; v6.1: 1st and 2nd value, v4.3: 4th and 5th) to follow plan k: unplanned ->
+    WEEK_ORDER; v3: 1st and 2nd value, v2: 4th and 5th) to follow plan k: unplanned ->
     exactly 0, planned -> first digit 1-9 and the donor's number of digits. Everything else
     (all click values and the actual digits) is the LLM's choice."""
     def __init__(self, decode, plans, prompt_len, ids, order=None):
@@ -533,7 +533,7 @@ def build_context(cfg):
         tr = scarce_pool(d, tr_all, cfg.n_real, cfg.pool_seed)
         np.save(_p(cfg, "real_pool_idx.npy"), tr)
         save_json(pool_summary(d, tr, tr_all), _p(cfg, "real_pool_summary.json"))
-        _log(cfg, f"[data] v7 data-scarce pool: {len(tr)} of {len(tr_all)} training students "
+        _log(cfg, f"[data] v4 data-scarce pool: {len(tr)} of {len(tr_all)} training students "
                   f"(pool_seed {cfg.pool_seed}); {pool_summary(d, tr, tr_all)}")
     X, M, y, S = d["X"], d["mask"], d["y"], d["S"]
     ctx = dict(data=d, tr=tr, va=va, n_train_all=len(tr_all))
@@ -555,7 +555,7 @@ def build_context(cfg):
                         for s in (0, 1) for yy in (0, 1)}
     tot = X[tr].sum((1, 2))
     ctx["zero_share"] = {yy: float((tot[y[tr] == yy] == 0).mean()) for yy in (0, 1)}
-    # v6.1: module structures (indices are positions inside tr, like cell_idx)
+    # v3: module structures (indices are positions inside tr, like cell_idx)
     G = d["G"] = module_index(d["static"]["code_module"].values)
     Gt = G[tr]
     ctx["mods"] = [g for g in range(len(MODULES)) if (Gt == g).sum() > 0]
@@ -589,7 +589,7 @@ def build_context(cfg):
     dist = ctx["nn"].kneighbors(vf[rich])[0][:, 0]
     ctx["copy_thr"] = float(np.quantile(dist, cfg.copy_quantile))
     ctx["data_card"] = data_card(X[tr], M[tr], y[tr])
-    # v4.3: donors for activity plans, active few-shot pools, real activity rates
+    # v2: donors for activity plans, active few-shot pools, real activity rates
     Xt, Mt = X[tr], M[tr].astype(bool)
     has_act = ((Xt[:, :, 3] > 0) | (Xt[:, :, SCORE_IDX] > 0)).any(1)
     ctx["y_idx"] = {yy: np.where(y[tr] == yy)[0] for yy in (0, 1)}
@@ -656,7 +656,7 @@ def coupling_ratio(X, M):
 
 
 def module_card(X, M, y, name):
-    """Compact real-data card of ONE module (v6.1), per outcome: clicks and activity by week,
+    """Compact real-data card of ONE module (v3), per outcome: clicks and activity by week,
     and how much higher the clicks are in weeks with a quiz / assessment."""
     out = [f"MODULE {name} - real students of this module (statistics per real week):"]
     for yy, lab in [(0, "Y=0 (passed)"), (1, "Y=1 (withdrew or failed)")]:
@@ -717,7 +717,7 @@ def _clf():
 
 
 def matched_real_idx(ctx, sS, sy, rng, sG=None):
-    """Positions in tr of a real sample with the same S x Y (v6.1: module x S x Y) mix."""
+    """Positions in tr of a real sample with the same S x Y (v3: module x S x Y) mix."""
     r = []
     if sG is None:
         for (s, yy), ix in ctx["cell_idx"].items():
@@ -733,7 +733,7 @@ def matched_real_idx(ctx, sS, sy, rng, sG=None):
 
 
 def score_D1(ctx, sv, sS, sy, seed, sG=None):
-    """Real vs synthetic. Real sample has the SAME S x Y (v6.1: module x S x Y) composition as
+    """Real vs synthetic. Real sample has the SAME S x Y (v3: module x S x Y) composition as
     the synthetic sample, so D1 judges realism, not the label or module mix.
     Returns CV accuracy and the 3 most discriminating features (+ direction)."""
     rng = np.random.default_rng(seed)
@@ -759,7 +759,7 @@ def stratified_auc(S, p, G):
 
 
 def score_D2_within(sv, S, y, G, seed):
-    """v6.1 fairness discriminator: gender from features + Y + module one-hot (CV logistic
+    """v3 fairness discriminator: gender from features + Y + module one-hot (CV logistic
     regression); AUC only over pairs of a woman and a man from the same module, so the
     module composition is not counted, only behaviour inside a module. Target 0.5."""
     S = np.asarray(S).astype(int)
@@ -840,7 +840,7 @@ def realism_feedback(ctx, d1, top, sx, sm, sy, tol):
 
 
 def fairness_feedback(ctx, d2, li, sx, sm, sS, sy, tol, sG=None):
-    """v6.1 (sG given): gender predictability INSIDE modules; the S=0 vs S=1 comparison is
+    """v3 (sG given): gender predictability INSIDE modules; the S=0 vs S=1 comparison is
     made inside each module and averaged with pair weights."""
     within = sG is not None
     what = "inside the same module" if within else ""
@@ -870,7 +870,7 @@ def fairness_feedback(ctx, d2, li, sx, sm, sS, sy, tol, sG=None):
 
 
 def module_feedback(ctx, sx, sm, sy, sG, n_lines=2, min_rows=8):
-    """v6.1: per-module realism lines -> {module index: text}. Largest gaps between the real
+    """v3: per-module realism lines -> {module index: text}. Largest gaps between the real
     and the synthetic weekly pattern of that module (median clicks per week, % quiz /
     assessment weeks per week) and the click lift in quiz/assessment weeks."""
     d = ctx["data"]; tr = ctx["tr"]
@@ -907,7 +907,7 @@ def module_feedback(ctx, sx, sm, sy, sG, n_lines=2, min_rows=8):
 
 def plan_of(x, m):
     """Weeks with quiz activity and with a submitted assessment, plus the number of
-    digits of the donor's value in those weeks (v4.3: order of magnitude only)."""
+    digits of the donor's value in those weeks (v2: order of magnitude only)."""
     W = int(m.sum())
     q = [w for w in range(W) if x[w, 3] > 0]
     a = [w for w in range(W) if x[w, SCORE_IDX] > 0]
@@ -943,7 +943,7 @@ def activity_feedback(ctx, sx, sm, rej):
     rr = ctx["real_rates"]
     lines = [f"- ACTIVITY: quiz interactions are non-zero in {q:.0f}% of your weeks (real {rr['qz']:.0f}%), "
              f"assessment scores in {a:.0f}% (real {rr['sc']:.0f}%)."]
-    if "real_click_med" in ctx:                     # v6.1: clicks must follow the activity weeks
+    if "real_click_med" in ctx:                     # v3: clicks must follow the activity weeks
         c = _clicks(sx); act = (sx[:, :, 3] > 0) | (sx[:, :, SCORE_IDX] > 0)
         if (act & Mb).any() and (~act & Mb).any():
             ra, rn = ctx["real_click_med"]
@@ -1026,7 +1026,7 @@ def sample_shots(ctx, cfg, rng, module=None):
     idx = []
     if module is None:
         cells, active = ctx["cell_idx"], ctx["active_cell_idx"]
-    else:                                     # v6.1: S x Y cells of this module only
+    else:                                     # v3: S x Y cells of this module only
         cells = {c[1:]: ix for c, ix in ctx["mcell_idx"].items() if c[0] == module and len(ix)}
         active = {c[1:]: ix for c, ix in ctx["active_mcell_idx"].items() if c[0] == module}
     for c, ix in cells.items():
@@ -1045,7 +1045,7 @@ def sample_shots(ctx, cfg, rng, module=None):
 
 
 def guidance_text(guidance, module=None):
-    """v6.1 guidance = {"_all": text, "<module index>": text}; older runs used a plain string."""
+    """v3 guidance = {"_all": text, "<module index>": text}; older runs used a plain string."""
     if not guidance:
         return ""
     if isinstance(guidance, str):
@@ -1082,7 +1082,7 @@ def user_prompt(shots, slots, guidance, cfg, module=None, ctx=None):
 def draw_slots(ctx, cfg, rng, n, need=None, module=None):
     """need=None: draw cells from the target distribution; otherwise from the
     remaining per-cell need (final generation balances itself).
-    v6.1 (module given): S x Y cells of that module; the activity-plan donor comes from the
+    v3 (module given): S x Y cells of that module; the activity-plan donor comes from the
     same module and outcome (mode full: any gender, so the plan carries no gender signal)."""
     d, tr = ctx["data"], ctx["tr"]
     if module is None:
@@ -1118,7 +1118,7 @@ def draw_slots(ctx, cfg, rng, n, need=None, module=None):
 
 
 def pick_module(ctx, rng, need=None):
-    """v6.1: module of one prompt, proportional to the real module mix (training rounds) or
+    """v3: module of one prompt, proportional to the real module mix (training rounds) or
     to the remaining need (final generation)."""
     mods = ctx["mods"]
     if need is None:
@@ -1165,7 +1165,7 @@ def generate_step(ctx, cfg, gen, guidance, rng, novelty, rej, need=None, accept=
                 continue
             if cfg.activity_plan:
                 sl = slots[k]
-                if sl[:3] != (s, y, int(m.sum())):     # counted, kept (as in v4.3)
+                if sl[:3] != (s, y, int(m.sum())):     # counted, kept (as in v2)
                     rej["plan_unmatched_header"] = rej.get("plan_unmatched_header", 0) + 1
                 else:
                     rc, extra = plan_recall(x, sl[3])
@@ -1257,8 +1257,8 @@ def train_loop(ctx, cfg, gen, t_start):
         else:
             d2, li = score_D2(sv, sS, sy, cfg.seed + r)
         use_fair = cfg.mode == "full"
-        # v6.1: a within-module AUC below 0.5 on ~100 students is sampling noise (no usable signal),
-        # so only gender predictability ABOVE chance is penalised (v4.3: |D2 - 0.5|)
+        # v3: a within-module AUC below 0.5 on ~100 students is sampling noise (no usable signal),
+        # so only gender predictability ABOVE chance is penalised (v2: |D2 - 0.5|)
         fair_gap = max(0.0, d2 - 0.5) if cfg.module_aware else abs(d2 - 0.5)
         score = abs(d1 - 0.5) + cfg.fairness_weight * fair_gap
         ok = abs(d1 - 0.5) <= cfg.tol_d1 and (not use_fair or fair_gap <= cfg.tol_d2)
@@ -1386,7 +1386,7 @@ def finalize(ctx, cfg):
     d1, _ = score_D1(ctx, sv, SS, SY, cfg.seed)
     d2, li = score_D2(sv, SS, SY, cfg.seed)
     d = ctx["data"]; tr = ctx["tr"]
-    chk = dict(version="v7", n_real=len(ctx["tr"]), n_train_all=ctx["n_train_all"], mode=cfg.mode, cohort=cfg.cohort, n=len(SX), D1_acc=d1, D2_auc=d2,
+    chk = dict(version="v4", n_real=len(ctx["tr"]), n_train_all=ctx["n_train_all"], mode=cfg.mode, cohort=cfg.cohort, n=len(SX), D1_acc=d1, D2_auc=d2,
                D2_leak=vec_name(li), real_D2_auc=ctx["real_D2_auc"],
                week_order=week_fields(), module_aware=cfg.module_aware,
                click_lift=coupling_ratio(SX, SM), real_click_lift=ctx["real_click_lift"],
@@ -1445,7 +1445,7 @@ def run(cfg: Config):
                for i in ctx["tr"][np.argsort(-d["X"][ctx["tr"]].sum((1, 2)))[:20]]]
     per = max(gen.n_tokens(s) for s in longest)
     ctx["max_new_tokens"] = int(per * cfg.students_per_prompt * 1.25) + 64
-    _log(cfg, f"[run] v7 n_real={cfg.n_real or 'all'} split_seed={cfg.split_seed} module_aware={cfg.module_aware} week_order={week_fields()} plan_mode={cfg.plan_mode} mode={cfg.mode} fmt={cfg.fmt} optimizer={cfg.optimizer} activity_plan={cfg.activity_plan} "
+    _log(cfg, f"[run] v4 n_real={cfg.n_real or 'all'} split_seed={cfg.split_seed} module_aware={cfg.module_aware} week_order={week_fields()} plan_mode={cfg.plan_mode} mode={cfg.mode} fmt={cfg.fmt} optimizer={cfg.optimizer} activity_plan={cfg.activity_plan} "
               f"max_new_tokens={ctx['max_new_tokens']}")
     _log(cfg, "\n==== ADVERSARIAL PROMPT OPTIMISATION ====")
     st = train_loop(ctx, cfg, gen, t_start)

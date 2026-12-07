@@ -6,8 +6,8 @@ As in the proposal (Section 3.3): the weekly data are FLATTENED to one static ro
 (5 features x 12 weeks = 60 columns) plus gender, label and number of real weeks. CTGAN (Xu et al., 2019)
 is trained on the training cohort; the sampled rows are reshaped back to (N, 12, 5) so they are evaluated
 with exactly the same GRU protocol as the LLM generators. Counts are log1p-transformed before CTGAN.
-  --with_module : the module as a further discrete column (CTGAN + module, compared from v6.1 on)
-  --n_real k    : train on the stratified real pool of src/real_pool.py (data-scarce setting, v7)
+  --with_module : the module as a further discrete column (CTGAN + module, compared from v3 on)
+  --n_real k    : train on the stratified real pool of src/real_pool.py (data-scarce setting, v4)
 
 Usage:
   python baseline_ctgan.py --data_dir <oulad_processed> --out_dir <folder> \
@@ -56,9 +56,9 @@ def main():
     ap.add_argument("--n_train", type=int, default=0, help="0 = all training students; "
                     "e.g. 1000 for a data-scarce variant")
     ap.add_argument("--seed", type=int, default=42)
-    ap.add_argument("--with_module", action="store_true", help="v6.1: module as a discrete column")
-    ap.add_argument("--n_real", type=int, default=0, help="v7: train on the stratified real pool of "
-                    "src/real_pool.py (the same students as the v7 LLM run); 0 = all")
+    ap.add_argument("--with_module", action="store_true", help="v3: module as a discrete column")
+    ap.add_argument("--n_real", type=int, default=0, help="v4: train on the stratified real pool of "
+                    "src/real_pool.py (the same students as the v4 LLM run); 0 = all")
     a = ap.parse_args()
     os.makedirs(a.out_dir, exist_ok=True)
     from ctgan import CTGAN
@@ -66,7 +66,7 @@ def main():
     np.random.seed(a.seed); torch.manual_seed(a.seed)
 
     d = load_real(a.data_dir)
-    tr, _, _ = get_split(d, a.cohort, 42)          # frozen split (v7: independent of --seed)
+    tr, _, _ = get_split(d, a.cohort, 42)          # frozen split (v4: independent of --seed)
     if a.n_real:
         tr = scarce_pool(d, tr, a.n_real, POOL_SEED)
     elif a.n_train and a.n_train < len(tr):

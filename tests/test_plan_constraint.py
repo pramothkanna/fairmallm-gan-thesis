@@ -4,7 +4,7 @@ sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'
 import random, torch, numpy as np
 import fair_mallm_gan as F
 from fair_mallm_gan import PlanConstraint, parse_generation, plan_recall
-F.set_week_order(True)   # v6.1: qz,sc,hp,sp,oc -> the constrained fields are the 1st and 2nd value
+F.set_week_order(True)   # v3: qz,sc,hp,sp,oc -> the constrained fields are the 1st and 2nd value
 random.seed(0)
 V = list("0123456789,:;=<>|wSYW /end\n") + [", ", ",\n", " | ", "<S=", " </end>\n"]
 idx = {t: i for i, t in enumerate(V)}

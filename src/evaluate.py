@@ -61,7 +61,7 @@ def metrics6(y, p, S, mod, G, thr):
 
 
 def run_condition6(name, X, M, y, sc, test, seeds, log, sample_fn=None, G=None, use_mod=False):
-    """as eval_core.run_condition, plus the v6.1 metrics; also returns the seed-averaged test
+    """as eval_core.run_condition, plus the v3 metrics; also returns the seed-averaged test
     predictions and thresholds (for the paired bootstrap)."""
     Zte, Mte, yte, Ste, mod, Gte = test
     Ote = module_onehot(Gte) if use_mod else None
@@ -181,7 +181,7 @@ def load_synth(p):
     return X, M, S, y, G
 
 
-def run(data_dir, out_dir, synth_dirs, seeds=(0, 1, 2, 3, 4), augment=("v6.1",), mod_variants=True,
+def run(data_dir, out_dir, synth_dirs, seeds=(0, 1, 2, 3, 4), augment=("v3",), mod_variants=True,
         boot_pairs=(), quality=True, trtr_n_sizes=None, B=1000, trtr_all=True):
     os.makedirs(out_dir, exist_ok=True)
     logf = open(os.path.join(out_dir, "eval_log.txt"), "a")
@@ -285,7 +285,7 @@ if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--data_dir", required=True); ap.add_argument("--out_dir", required=True)
     ap.add_argument("--synth", nargs="*", default=[]); ap.add_argument("--seeds", type=int, default=5)
-    ap.add_argument("--augment", nargs="*", default=["v6.1"])
+    ap.add_argument("--augment", nargs="*", default=["v3"])
     ap.add_argument("--boot", nargs="*", default=[], help="a|b pairs of condition names (without TSTR prefix)")
     a = ap.parse_args()
     pairs = [tuple(p.split("|")) for p in a.boot]

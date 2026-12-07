@@ -29,10 +29,10 @@ GPU T4 × 2 and Internet on, and run all cells (4 to 8 hours). Version switches 
 
 | Version | Config |
 | --- | --- |
-| v3 | `activity_plan=False, module_aware=False, activity_first=False` |
-| v4.3 | `activity_plan=True, plan_mode="constrained", module_aware=False, activity_first=False` |
-| v6.1 | defaults (`module_aware=True, activity_first=True`), `n_real=0`, four runs with `seed` 42, 43, 44, 45 |
-| v7 | defaults, `n_real=500` or `n_real=1000`, `n_synthetic=4000` |
+| v1 | `activity_plan=False, module_aware=False, activity_first=False` |
+| v2 | `activity_plan=True, plan_mode="constrained", module_aware=False, activity_first=False` |
+| v3 | defaults (`module_aware=True, activity_first=True`), `n_real=0`, four runs with `seed` 42, 43, 44, 45 |
+| v4 | defaults, `n_real=500` or `n_real=1000`, `n_synthetic=4000` |
 | without D2 (RQ3) | `mode="no_fair"` |
 | MALLM-GAN baseline | `mode="mallm_flat", module_aware=False` |
 
@@ -43,7 +43,7 @@ The exact configurations of the runs behind the released data are in `configs/`.
 ```
 python analysis/tune_postprocess.py --data_dir data/oulad_processed --pool r42=<run dir> r43=<run dir> r44=<run dir> r45=<run dir> --n 2000 --out results/tune
 python src/postprocess.py --data_dir data/oulad_processed --pool r42=<run dir> r43=<run dir> r44=<run dir> r45=<run dir> \
-       --n 2000 --fair_keep 0.7 --spd_weight 1 --lam 0.01 --seed 0 --out_dir data/synthetic/v6_1
+       --n 2000 --fair_keep 0.7 --spd_weight 1 --lam 0.01 --seed 0 --out_dir data/synthetic/v3
 ```
 
 ## 5. Baselines (CPU)
@@ -58,7 +58,7 @@ python src/baseline_ctgan.py --data_dir data/oulad_processed --out_dir data/synt
 
 ```
 python analysis/evaluate_all_versions.py --data_dir data/oulad_processed --synth_dir data/synthetic --out results/evaluation   # about 45 minutes
-python analysis/run_final_eval.py --data_dir data/oulad_processed --v7_dir <folder with kaggle/run_n500, kaggle/run_n1000>        # data-scarce setting
+python analysis/run_final_eval.py --data_dir data/oulad_processed --v4_dir <folder with kaggle/run_n500, kaggle/run_n1000>        # data-scarce setting
 ```
 
 Both evaluations score every data set on the same 3,847 real test students with 5 GRU seeds and report paired

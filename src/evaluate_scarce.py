@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """
-evaluate_scarce.py -- evaluation of the data-scarce setting (v7)
+evaluate_scarce.py -- evaluation of the data-scarce setting (v4)
 ================================================================
 Question: from a SMALL pool of real students (500 or 1,000), does the method (LLM generator + calibration +
 fairness-guided selection) produce data that train a better and fairer early-warning model than the pool itself,
@@ -48,7 +48,7 @@ def pool_privacy(d, pool, va, Xs, Ms):
 def run(data_dir, out_dir, synth, pools=(500, 1000), seeds=(0, 1, 2, 3, 4), augment=(), boot_pairs=(),
         quality=True, B=1000, references=True, dev=False):
     """synth: {name: (dir, pool size)}. dev=True: score on the VALIDATION students instead of the test
-    students (for code checks and development; the test set is used once, for the final v7 evaluation)."""
+    students (for code checks and development; the test set is used once, for the final v4 evaluation)."""
     os.makedirs(out_dir, exist_ok=True)
     logf = open(os.path.join(out_dir, "eval_log.txt"), "a")
     def log(m): print(m, flush=True); logf.write(m + "\n"); logf.flush()
@@ -61,7 +61,7 @@ def run(data_dir, out_dir, synth, pools=(500, 1000), seeds=(0, 1, 2, 3, 4), augm
     X, M, y, S = d["X"], d["mask"], d["y"], d["S"]
     mod = d["static"]["code_module"].values
     d["G"] = G = module_index(mod)
-    sc = E.Scaler().fit(X[tr], M[tr])       # fixed input scaling (same as v6.1, applies to every condition)
+    sc = E.Scaler().fit(X[tr], M[tr])       # fixed input scaling (same as v3, applies to every condition)
     test = (sc(X[te], M[te]), M[te], y[te], S[te], mod[te], G[te])
     P = {k: scarce_pool(d, tr, k, POOL_SEED) for k in pools}
     log(f"[eval scarce] train={len(tr)} val={len(va)} scored on={'VALIDATION (dev)' if dev else 'TEST'} ({len(te)}) device={E.DEV}")

@@ -227,7 +227,7 @@
   },
   "n_runs": 5
  },
- "TSTR v3": {
+ "TSTR v1": {
   "acc": 0.6432024954510008,
   "bal_acc": 0.6310030347606872,
   "f1": 0.5630006785055832,
@@ -265,7 +265,7 @@
   },
   "n_runs": 5
  },
- "TSTR v4_3": {
+ "TSTR v2": {
   "acc": 0.6664933714582792,
   "bal_acc": 0.6527570303799985,
   "f1": 0.5859642010236505,
@@ -455,7 +455,7 @@
   },
   "n_runs": 5
  },
- "TSTR v6_1": {
+ "TSTR v3": {
   "acc": 0.6998700285937094,
   "bal_acc": 0.6921458673305834,
   "f1": 0.6385148588641207,
@@ -493,7 +493,7 @@
   },
   "n_runs": 5
  },
- "TSTR v6_1 +mod": {
+ "TSTR v3 +mod": {
   "acc": 0.7075643358461139,
   "bal_acc": 0.7016920438336947,
   "f1": 0.6524058230134689,
@@ -532,7 +532,7 @@
   "n_runs": 5
  },
  "data_quality": {
-  "v3": {
+  "v1": {
    "n": 1999,
    "female_rate": 0.4542271135567784,
    "pos_rate": 0.4062031015507754,
@@ -573,7 +573,7 @@
    "exact_copies": 0,
    "share_closer_than_real_p05": 0.10488245931283906
   },
-  "v4_3": {
+  "v2": {
    "n": 1999,
    "female_rate": 0.4542271135567784,
    "pos_rate": 0.4062031015507754,
@@ -778,7 +778,7 @@
    "synth_score_mean_submitted": 73.99185180664062,
    "synth_log_clicks_gap_not_at_risk_minus_at_risk": 0.7129124402999878
   },
-  "v6_1": {
+  "v3": {
    "n": 2000,
    "female_rate": 0.4505,
    "pos_rate": 0.405,
@@ -884,7 +884,7 @@
    "score_mean_submitted": 76.89763641357422,
    "log_clicks_gap_not_at_risk_minus_at_risk": 0.913498044013977
   },
-  "v3_no_d2": {
+  "v1_no_d2": {
    "n": 2001,
    "female_rate": 0.4542728635682159,
    "pos_rate": 0.4062968515742129,
@@ -925,7 +925,7 @@
    "exact_copies": 0,
    "share_closer_than_real_p05": 0.10617283950617284
   },
-  "v4_3_no_d2": {
+  "v2_no_d2": {
    "n": 2001,
    "female_rate": 0.4542728635682159,
    "pos_rate": 0.4062968515742129,
@@ -966,7 +966,7 @@
    "exact_copies": 0,
    "share_closer_than_real_p05": 0.040131940626717974
   },
-  "v6_1_no_d2": {
+  "v3_no_d2": {
    "n": 2004,
    "female_rate": 0.4540918163672655,
    "pos_rate": 0.40668662674650696,
@@ -1048,7 +1048,7 @@
    "synth_score_mean_submitted": 69.11333465576172,
    "synth_log_clicks_gap_not_at_risk_minus_at_risk": 0.7819321155548096
   },
-  "v6_1_generator_only": {
+  "v3_generator_only": {
    "n": 1999,
    "female_rate": 0.4547273636818409,
    "pos_rate": 0.4062031015507754,
@@ -1130,7 +1130,7 @@
    "synth_score_mean_submitted": 67.98429870605469,
    "synth_log_clicks_gap_not_at_risk_minus_at_risk": 0.727138876914978
   },
-  "v6_1_calibration_only": {
+  "v3_calibration_only": {
    "n": 2000,
    "female_rate": 0.4515,
    "pos_rate": 0.4055,
@@ -1222,7 +1222,7 @@
    "test": 3847
   }
  },
- "TSTR v3_no_d2": {
+ "TSTR v1_no_d2": {
   "acc": 0.6453340265141669,
   "bal_acc": 0.6306174905868805,
   "f1": 0.5588266683901659,
@@ -1260,7 +1260,7 @@
   },
   "n_runs": 5
  },
- "TSTR v4_3_no_d2": {
+ "TSTR v2_no_d2": {
   "acc": 0.6864049909020016,
   "bal_acc": 0.6607555012716507,
   "f1": 0.5747800928044815,
@@ -1298,7 +1298,7 @@
   },
   "n_runs": 5
  },
- "TSTR v6_1_no_d2": {
+ "TSTR v3_no_d2": {
   "acc": 0.6523524824538601,
   "bal_acc": 0.6622353799259013,
   "f1": 0.6286099568677697,
@@ -1336,7 +1336,7 @@
   },
   "n_runs": 5
  },
- "TSTR v6_1_no_d2 +mod": {
+ "TSTR v3_no_d2 +mod": {
   "acc": 0.6722121133350663,
   "bal_acc": 0.6778278451858777,
   "f1": 0.6396891052169404,
@@ -1374,7 +1374,7 @@
   },
   "n_runs": 5
  },
- "TSTR v6_1_generator_only": {
+ "TSTR v3_generator_only": {
   "acc": 0.6871848193397452,
   "bal_acc": 0.6801946401904181,
   "f1": 0.6257870650178117,
@@ -1412,7 +1412,7 @@
   },
   "n_runs": 5
  },
- "TSTR v6_1_generator_only +mod": {
+ "TSTR v3_generator_only +mod": {
   "acc": 0.7091759812841175,
   "bal_acc": 0.6993456611411013,
   "f1": 0.6446081005509257,
@@ -1450,7 +1450,7 @@
   },
   "n_runs": 5
  },
- "TSTR v6_1_calibration_only": {
+ "TSTR v3_calibration_only": {
   "acc": 0.6929555497790487,
   "bal_acc": 0.6829724738158346,
   "f1": 0.6250561659017702,
@@ -1488,7 +1488,7 @@
   },
   "n_runs": 5
  },
- "TSTR v6_1_calibration_only +mod": {
+ "TSTR v3_calibration_only +mod": {
   "acc": 0.6987782687808682,
   "bal_acc": 0.6924897491659154,
   "f1": 0.6413472669181289,

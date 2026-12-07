@@ -35,7 +35,7 @@ DEV = "cuda" if torch.cuda.is_available() else "cpu"
 # =============================================================================
 class GRUClassifier(nn.Module):
     """GRU over the weekly features; optional static vector (module one-hot) is joined to
-    the last hidden state before the head (n_static=0 -> identical to the v3 model)."""
+    the last hidden state before the head (n_static=0 -> identical to the v1 model)."""
     def __init__(self, n_feat, hidden=64, n_static=0):
         super().__init__()
         self.n_static = n_static
@@ -206,7 +206,7 @@ def d2_auc(v, S, y, seed=0):
 def d2_within(v, S, y, G, seed=0):
     """Gender from features + Y + module one-hot (pooled logistic regression, out-of-fold);
     AUC over all (woman, man) pairs from the SAME module (pair-weighted mean of the
-    per-module AUCs) - the same definition as the v6.1 generator's D2. Within a module the
+    per-module AUCs) - the same definition as the v3 generator's D2. Within a module the
     module columns are constant, so only behaviour + Y can separate the genders. Target 0.5."""
     X = np.column_stack([v, y, module_onehot(G)])
     strata = np.asarray(G).astype(int) * 2 + np.asarray(S).astype(int)    # folds keep each module's gender mix
@@ -335,7 +335,7 @@ def data_quality(name, d, tr, te, Xs, Ms, Ss, ys, Gs, sc, rng, log):
     q = dict(n=len(Xs), female_rate=float(Ss.mean()), pos_rate=float(ys.mean()),
              label_SPD=spd(ys, Ss), all_zero_share=float((Xs.sum((1, 2)) == 0).mean()),
              has_module=Gs is not None)
-    m = matched_real(d, tr, Ss, ys, rng)                       # S x Y matched (as in v3/v4.3)
+    m = matched_real(d, tr, Ss, ys, rng)                       # S x Y matched (as in v1/v2)
     rv, sv = build_matrix(d["X"][m], d["mask"][m]), build_matrix(Xs, Ms)
     q["D1_acc"] = d1_acc(rv, sv)
     q["D2_auc"] = d2_auc(sv, Ss, ys) if len(np.unique(Ss)) == 2 else float("nan")

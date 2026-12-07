@@ -1,0 +1,139 @@
+MODULE AAA - real students of this module (statistics per real week):
+Y=0 (passed), 20 students:
+  - hp: non-zero in 83% of weeks, typical non-zero value 11
+  - sp: non-zero in 64% of weeks, typical non-zero value 4
+  - oc: non-zero in 76% of weeks, typical non-zero value 29
+  - median hp+sp+oc by week: w0=36, w1=56, w2=65, w3=38, w4=50, w5=28, w6=30, w7=39, w8=4, w9=12, w10=8, w11=4
+  - % with quiz (qz>0) by week: w0=0, w1=0, w2=0, w3=0, w4=0, w5=0, w6=0, w7=0, w8=0, w9=0, w10=0, w11=0
+  - % with assessment (sc>0) by week: w0=0, w1=0, w2=85, w3=10, w4=0, w5=0, w6=0, w7=80, w8=10, w9=0, w10=5, w11=0
+  - median hp+sp+oc in weeks WITH quiz/assessment 54, in other weeks 28
+  - students with no activity at all: 0%
+Y=1 (withdrew or failed), 6 students:
+  - hp: non-zero in 76% of weeks, typical non-zero value 9
+  - sp: non-zero in 57% of weeks, typical non-zero value 4
+  - oc: non-zero in 67% of weeks, typical non-zero value 20
+  - median hp+sp+oc by week: w0=35, w1=47, w2=58, w3=43, w4=18, w5=6, w6=10, w7=26, w8=17, w9=6, w10=8, w11=0
+  - % with quiz (qz>0) by week: w0=0, w1=0, w2=0, w3=0, w4=0, w5=0, w6=0, w7=0, w8=0, w9=0, w10=0, w11=0
+  - % with assessment (sc>0) by week: w0=0, w1=0, w2=50, w3=33, w4=0, w5=0, w6=0, w7=50, w8=17, w9=17, w10=0, w11=0
+  - median hp+sp+oc in weeks WITH quiz/assessment 55, in other weeks 16
+  - students with no activity at all: 0%
+
+MODULE BBB - real students of this module (statistics per real week):
+Y=0 (passed), 143 students:
+  - hp: non-zero in 73% of weeks, typical non-zero value 7
+  - sp: non-zero in 36% of weeks, typical non-zero value 3
+  - oc: non-zero in 27% of weeks, typical non-zero value 10
+  - median hp+sp+oc by week: w0=13, w1=12, w2=12, w3=8, w4=8, w5=7, w6=8, w7=7, w8=3, w9=3, w10=0, w11=0
+  - % with quiz (qz>0) by week: w0=1, w1=3, w2=6, w3=13, w4=34, w5=29, w6=39, w7=30, w8=9, w9=14, w10=13, w11=10
+  - % with assessment (sc>0) by week: w0=3, w1=28, w2=62, w3=3, w4=0, w5=17, w6=36, w7=56, w8=43, w9=1, w10=1, w11=1
+  - median hp+sp+oc in weeks WITH quiz/assessment 11, in other weeks 3
+  - students with no activity at all: 1%
+Y=1 (withdrew or failed), 94 students:
+  - hp: non-zero in 49% of weeks, typical non-zero value 5
+  - sp: non-zero in 26% of weeks, typical non-zero value 2
+  - oc: non-zero in 12% of weeks, typical non-zero value 7
+  - median hp+sp+oc by week: w0=4, w1=4, w2=5, w3=1, w4=1, w5=0, w6=1, w7=0, w8=0, w9=0, w10=0, w11=0
+  - % with quiz (qz>0) by week: w0=3, w1=6, w2=6, w3=14, w4=29, w5=22, w6=26, w7=23, w8=11, w9=6, w10=11, w11=8
+  - % with assessment (sc>0) by week: w0=5, w1=19, w2=49, w3=9, w4=1, w5=13, w6=21, w7=37, w8=35, w9=2, w10=1, w11=0
+  - median hp+sp+oc in weeks WITH quiz/assessment 8, in other weeks 0
+  - students with no activity at all: 9%
+
+MODULE CCC - real students of this module (statistics per real week):
+Y=0 (passed), 66 students:
+  - hp: non-zero in 85% of weeks, typical non-zero value 8
+  - sp: non-zero in 65% of weeks, typical non-zero value 5
+  - oc: non-zero in 37% of weeks, typical non-zero value 6
+  - median hp+sp+oc by week: w0=14, w1=14, w2=23, w3=11, w4=17, w5=7, w6=8, w7=4, w8=9, w9=18, w10=3, w11=0
+  - % with quiz (qz>0) by week: w0=52, w1=67, w2=80, w3=41, w4=47, w5=42, w6=42, w7=47, w8=48, w9=86, w10=15, w11=16
+  - % with assessment (sc>0) by week: w0=0, w1=0, w2=35, w3=64, w4=59, w5=3, w6=3, w7=0, w8=0, w9=94, w10=0, w11=2
+  - median hp+sp+oc in weeks WITH quiz/assessment 19, in other weeks 2
+  - students with no activity at all: 2%
+Y=1 (withdrew or failed), 55 students:
+  - hp: non-zero in 58% of weeks, typical non-zero value 5
+  - sp: non-zero in 42% of weeks, typical non-zero value 4
+  - oc: non-zero in 21% of weeks, typical non-zero value 6
+  - median hp+sp+oc by week: w0=5, w1=6, w2=10, w3=3, w4=8, w5=0, w6=1, w7=0, w8=1, w9=5, w10=0, w11=0
+  - % with quiz (qz>0) by week: w0=38, w1=55, w2=65, w3=24, w4=24, w5=20, w6=22, w7=11, w8=22, w9=51, w10=7, w11=6
+  - % with assessment (sc>0) by week: w0=0, w1=0, w2=22, w3=45, w4=33, w5=5, w6=4, w7=2, w8=0, w9=49, w10=2, w11=0
+  - median hp+sp+oc in weeks WITH quiz/assessment 14, in other weeks 0
+  - students with no activity at all: 7%
+
+MODULE DDD - real students of this module (statistics per real week):
+Y=0 (passed), 102 students:
+  - hp: non-zero in 89% of weeks, typical non-zero value 11
+  - sp: non-zero in 70% of weeks, typical non-zero value 8
+  - oc: non-zero in 62% of weeks, typical non-zero value 6
+  - median hp+sp+oc by week: w0=28, w1=20, w2=28, w3=40, w4=23, w5=22, w6=20, w7=26, w8=17, w9=8, w10=8, w11=7
+  - % with quiz (qz>0) by week: w0=0, w1=0, w2=0, w3=0, w4=0, w5=0, w6=0, w7=0, w8=0, w9=0, w10=0, w11=0
+  - % with assessment (sc>0) by week: w0=0, w1=3, w2=41, w3=55, w4=5, w5=34, w6=8, w7=58, w8=33, w9=3, w10=14, w11=2
+  - median hp+sp+oc in weeks WITH quiz/assessment 36, in other weeks 15
+  - students with no activity at all: 0%
+Y=1 (withdrew or failed), 89 students:
+  - hp: non-zero in 68% of weeks, typical non-zero value 6
+  - sp: non-zero in 49% of weeks, typical non-zero value 7
+  - oc: non-zero in 47% of weeks, typical non-zero value 7
+  - median hp+sp+oc by week: w0=18, w1=11, w2=11, w3=22, w4=8, w5=8, w6=4, w7=17, w8=5, w9=1, w10=0, w11=0
+  - % with quiz (qz>0) by week: w0=0, w1=0, w2=0, w3=0, w4=0, w5=0, w6=0, w7=0, w8=0, w9=0, w10=0, w11=0
+  - % with assessment (sc>0) by week: w0=0, w1=0, w2=24, w3=52, w4=9, w5=15, w6=4, w7=55, w8=18, w9=8, w10=11, w11=2
+  - median hp+sp+oc in weeks WITH quiz/assessment 30, in other weeks 4
+  - students with no activity at all: 1%
+
+MODULE EEE - real students of this module (statistics per real week):
+Y=0 (passed), 65 students:
+  - hp: non-zero in 90% of weeks, typical non-zero value 11
+  - sp: non-zero in 38% of weeks, typical non-zero value 2
+  - oc: non-zero in 82% of weeks, typical non-zero value 27
+  - median hp+sp+oc by week: w0=29, w1=38, w2=51, w3=43, w4=61, w5=29, w6=29, w7=26, w8=32, w9=53, w10=12, w11=4
+  - % with quiz (qz>0) by week: w0=34, w1=51, w2=75, w3=37, w4=45, w5=3, w6=2, w7=0, w8=0, w9=0, w10=0, w11=2
+  - % with assessment (sc>0) by week: w0=0, w1=2, w2=0, w3=6, w4=86, w5=2, w6=3, w7=2, w8=3, w9=89, w10=6, w11=2
+  - median hp+sp+oc in weeks WITH quiz/assessment 55, in other weeks 23
+  - students with no activity at all: 0%
+Y=1 (withdrew or failed), 30 students:
+  - hp: non-zero in 62% of weeks, typical non-zero value 6
+  - sp: non-zero in 24% of weeks, typical non-zero value 2
+  - oc: non-zero in 53% of weeks, typical non-zero value 22
+  - median hp+sp+oc by week: w0=8, w1=14, w2=16, w3=10, w4=41, w5=2, w6=9, w7=2, w8=4, w9=34, w10=0, w11=0
+  - % with quiz (qz>0) by week: w0=7, w1=33, w2=60, w3=30, w4=40, w5=7, w6=0, w7=0, w8=3, w9=3, w10=0, w11=0
+  - % with assessment (sc>0) by week: w0=0, w1=0, w2=0, w3=0, w4=73, w5=3, w6=0, w7=0, w8=0, w9=43, w10=7, w11=4
+  - median hp+sp+oc in weeks WITH quiz/assessment 54, in other weeks 1
+  - students with no activity at all: 3%
+
+MODULE FFF - real students of this module (statistics per real week):
+Y=0 (passed), 140 students:
+  - hp: non-zero in 92% of weeks, typical non-zero value 13
+  - sp: non-zero in 83% of weeks, typical non-zero value 11
+  - oc: non-zero in 83% of weeks, typical non-zero value 34
+  - median hp+sp+oc by week: w0=61, w1=50, w2=94, w3=61, w4=60, w5=54, w6=64, w7=64, w8=34, w9=24, w10=24, w11=4
+  - % with quiz (qz>0) by week: w0=50, w1=55, w2=53, w3=49, w4=39, w5=43, w6=41, w7=38, w8=34, w9=36, w10=27, w11=15
+  - % with assessment (sc>0) by week: w0=7, w1=14, w2=56, w3=51, w4=12, w5=13, w6=59, w7=50, w8=11, w9=8, w10=10, w11=3
+  - median hp+sp+oc in weeks WITH quiz/assessment 84, in other weeks 22
+  - students with no activity at all: 0%
+Y=1 (withdrew or failed), 98 students:
+  - hp: non-zero in 65% of weeks, typical non-zero value 8
+  - sp: non-zero in 53% of weeks, typical non-zero value 8
+  - oc: non-zero in 52% of weeks, typical non-zero value 19
+  - median hp+sp+oc by week: w0=28, w1=20, w2=45, w3=18, w4=4, w5=9, w6=14, w7=8, w8=1, w9=0, w10=0, w11=0
+  - % with quiz (qz>0) by week: w0=32, w1=43, w2=35, w3=27, w4=19, w5=17, w6=11, w7=15, w8=6, w9=12, w10=10, w11=4
+  - % with assessment (sc>0) by week: w0=4, w1=4, w2=51, w3=31, w4=10, w5=7, w6=36, w7=22, w8=7, w9=5, w10=2, w11=0
+  - median hp+sp+oc in weeks WITH quiz/assessment 57, in other weeks 1
+  - students with no activity at all: 4%
+
+MODULE GGG - real students of this module (statistics per real week):
+Y=0 (passed), 58 students:
+  - hp: non-zero in 57% of weeks, typical non-zero value 4
+  - sp: non-zero in 34% of weeks, typical non-zero value 2
+  - oc: non-zero in 37% of weeks, typical non-zero value 6
+  - median hp+sp+oc by week: w0=9, w1=6, w2=4, w3=4, w4=2, w5=2, w6=1, w7=1, w8=3, w9=2, w10=0, w11=0
+  - % with quiz (qz>0) by week: w0=9, w1=5, w2=5, w3=2, w4=3, w5=7, w6=0, w7=5, w8=3, w9=14, w10=28, w11=5
+  - % with assessment (sc>0) by week: w0=0, w1=0, w2=0, w3=2, w4=0, w5=9, w6=7, w7=24, w8=53, w9=0, w10=17, w11=5
+  - median hp+sp+oc in weeks WITH quiz/assessment 12, in other weeks 1
+  - students with no activity at all: 0%
+Y=1 (withdrew or failed), 34 students:
+  - hp: non-zero in 31% of weeks, typical non-zero value 4
+  - sp: non-zero in 20% of weeks, typical non-zero value 2
+  - oc: non-zero in 20% of weeks, typical non-zero value 5
+  - median hp+sp+oc by week: w0=0, w1=0, w2=0, w3=0, w4=0, w5=0, w6=0, w7=0, w8=0, w9=0, w10=0, w11=0
+  - % with quiz (qz>0) by week: w0=0, w1=6, w2=0, w3=0, w4=0, w5=0, w6=0, w7=0, w8=6, w9=0, w10=3, w11=5
+  - % with assessment (sc>0) by week: w0=0, w1=0, w2=0, w3=0, w4=0, w5=3, w6=0, w7=3, w8=47, w9=6, w10=3, w11=0
+  - median hp+sp+oc in weeks WITH quiz/assessment 5, in other weeks 0
+  - students with no activity at all: 15%

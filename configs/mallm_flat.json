@@ -32,5 +32,8 @@
   "train_budget_frac": 0.35,
   "seed": 42,
   "fmt": "flat",
-  "optimizer": true
+  "optimizer": true,
+  "activity_plan": false,
+  "module_aware": false,
+  "activity_first": false
 }

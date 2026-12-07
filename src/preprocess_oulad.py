@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """
-preprocess_oulad.py  --  script version of Weekly_binning.ipynb (v3)
+preprocess_oulad.py  --  script version of Weekly_binning.ipynb (v1)
 =====================================================================
 Identical logic to the notebook that produced oulad_processed/, with ONE fix:
 all OULAD csv files are read with na_values="?" (OULAD encodes missing as "?").

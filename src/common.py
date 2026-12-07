@@ -82,7 +82,7 @@ def build_cohort_splits(d, seed=42):
 
 
 def _fixed_split(n):
-    """Frozen split of all runs since v3 (see fixed_split.py); None if unavailable."""
+    """Frozen split of all runs since v1 (see fixed_split.py); None if unavailable."""
     try:
         import zlib, base64
         import fixed_split as fs
@@ -113,7 +113,7 @@ def build_matrix(X, M):
     """Vectorised: (N,T,F) counts + (N,T) mask -> (N, 5*F+1) summary matrix.
     Per feature (log1p scale): total, weekly mean, last real week,
     least-squares trend over the real weeks, share of weeks with activity.
-    Assumes real weeks are contiguous from week 0 (true for OULAD + v3 output)."""
+    Assumes real weeks are contiguous from week 0 (true for OULAD + v1 output)."""
     X = np.clip(np.asarray(X, np.float64), 0, None)
     M = np.asarray(M, np.float64)
     N, T, F = X.shape

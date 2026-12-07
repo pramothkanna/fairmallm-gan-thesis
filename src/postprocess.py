@@ -40,7 +40,7 @@ Usage:
       [--realism --beta 1.0] [--n_real 0]
 Settings are chosen by analysis/tune_postprocess.py (real training students only).
 --n_real k uses only the stratified pool of k real training students (src/real_pool.py), the same pool
-the generator saw (data-scarce setting, v7).
+the generator saw (data-scarce setting, v4).
 Writes synth_X_seq.npy, synth_mask.npy, synth_S_gender.npy, synth_y.npy, synth_module.npy,
 synth_source.npy (pool index), postprocess_log.json.
 """
@@ -344,7 +344,7 @@ def main():
     ap.add_argument("--no_calib", action="store_true"); ap.add_argument("--realism", action="store_true",
                     help="optional realism-weighted draw before the fairness step (off in the released sets)")
     ap.add_argument("--no_fair", action="store_true")
-    ap.add_argument("--n_real", type=int, default=0, help="v7: use only this stratified pool of real training "
+    ap.add_argument("--n_real", type=int, default=0, help="v4: use only this stratified pool of real training "
                     "students (src/real_pool.py) for calibration and selection; 0 = all")
     a = ap.parse_args()
     t0 = time.time()

@@ -1,9 +1,9 @@
 # -*- coding: utf-8 -*-
 """
-real_pool.py -- small real training pools for the data-scarce setting (v7)
+real_pool.py -- small real training pools for the data-scarce setting (v4)
 =========================================================================
 The proposal motivates the LLM generator by data efficiency: LLM generators work from a handful of examples,
-CTGAN-type models need much more data. v7 gives every method ONLY a small pool of n real training students.
+CTGAN-type models need much more data. v4 gives every method ONLY a small pool of n real training students.
 
 scarce_pool(d, tr, n, seed) draws that pool once, deterministically:
   * only from the frozen TRAINING split (never validation or test students)
@@ -15,7 +15,7 @@ scarce_pool(d, tr, n, seed) draws that pool once, deterministically:
 import numpy as np
 from common import module_index
 
-POOL_SEED = 0          # fixed for v7; the pool is drawn once and shared by every method
+POOL_SEED = 0          # fixed for v4; the pool is drawn once and shared by every method
 
 
 def cells_of(d, idx):
