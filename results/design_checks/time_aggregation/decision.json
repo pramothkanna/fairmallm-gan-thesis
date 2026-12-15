@@ -1,0 +1,12 @@
+{
+ "R1_accuracy_weekly_vs_monthly": "as good",
+ "R2_SPD_within_weekly_vs_monthly": "as fair",
+ "R2_TPR_gap_weekly_vs_monthly": "as fair",
+ "R3_highest_auc": "daily",
+ "R3_vs_weekly": {
+  "weekly minus daily": "as good",
+  "weekly minus two-weekly": "as good",
+  "weekly minus monthly (4 weeks)": "as good",
+  "weekly minus whole window": "weekly better"
+ }
+}

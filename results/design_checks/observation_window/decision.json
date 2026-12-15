@@ -1,0 +1,7 @@
+{
+ "best_auc": 0.9101712565630091,
+ "best_window": "60 %",
+ "C1_earliest_near_best": "60 %",
+ "C2_diminishing_returns": "none",
+ "supported_30": false
+}

@@ -1,15 +1,13 @@
 # -*- coding: utf-8 -*-
 """
-common.py  --  shared helpers for FairMALLM-GAN v3
-===================================================
-Used by: prepare_cohort.py, fair_mallm_gan_v3.py, baseline_ctgan.py, evaluate_v3.py
-
-Contents
-  * constants (feature order, short tags)
-  * load_real()          : loads the processed OULAD tensors (unchanged files)
-  * build_cohort_splits(): cohort filter + grouped, stratified 70/15/15 split
-  * summary features     : 31-dim temporal summary vector per student (D1/D2)
-  * fairness metrics     : SPD, EOD
+common.py -- shared helpers of FairMALLM-GAN
+=============================================
+  * constants: feature order, short tags, module codes
+  * load_real()          : loads the processed OULAD tensors (data/oulad_processed)
+  * get_split()          : the frozen, grouped and stratified train/val/test split (fixed_split.py)
+  * build_matrix(), flat_log(), raw_stat(): sequence summaries used by D1, D2 and the evaluation
+  * spd(), eod()         : fairness helpers (S = 1 is female; SPD = rate(men) - rate(women))
+  * module_index(), module_onehot(): module helpers
 """
 import os, json
 import numpy as np
@@ -20,6 +18,18 @@ FEATURES = ["homepage_clicks", "subpage_clicks", "oucontent_clicks",
 TAGS = ["hp", "sp", "oc", "qz", "sc"]
 SCORE_IDX = 4                     # weekly_assessment_score is bounded 0..100
 T_WEEKS = 12
+MODULES = ["AAA", "BBB", "CCC", "DDD", "EEE", "FFF", "GGG"]   # OULAD code_module
+
+
+def module_index(codes):
+    """code_module strings -> int8 index into MODULES."""
+    lut = {m: i for i, m in enumerate(MODULES)}
+    return np.array([lut[str(c)] for c in codes], np.int8)
+
+
+def module_onehot(idx):
+    idx = np.asarray(idx, int)
+    return np.eye(len(MODULES), dtype=np.float32)[idx]
 
 
 # =============================================================================
@@ -32,7 +42,7 @@ def load_real(data_dir):
              y=np.load(p("y.npy")).astype(np.int8),
              S=np.load(p("S_gender.npy")).astype(np.int8),
              keys=np.load(p("student_keys.npy"), allow_pickle=True))
-    # '?' = missing in OULAD -> must be parsed as NaN (v2 notebook did not do this)
+    # '?' = missing in OULAD -> must be parsed as NaN (early prototype notebook did not do this)
     st = pd.read_csv(p("student_static.csv"), na_values="?", low_memory=False)
     assert (st["student_key"].values == d["keys"]).all(), "static table not aligned"
     d["static"] = st
@@ -52,7 +62,7 @@ def active_at_cutoff(static):
 
 def build_cohort_splits(d, seed=42):
     """Grouped (by id_student) split, stratified by label x gender, 70/15/15.
-    The same person never appears in two splits (v2 split leaked 15%).
+    The same person never appears in two splits (early prototype split leaked 15%).
     Returns dict with index arrays for cohort 'all' and 'active'."""
     from sklearn.model_selection import StratifiedGroupKFold
     st = d["static"]
@@ -71,7 +81,24 @@ def build_cohort_splits(d, seed=42):
     return out
 
 
+def _fixed_split(n):
+    """Frozen split of all runs since v1 (see fixed_split.py); None if unavailable."""
+    try:
+        import zlib, base64
+        import fixed_split as fs
+    except ImportError:
+        return None
+    if fs.N_STUDENTS != n:
+        return None
+    raw = np.frombuffer(zlib.decompress(base64.b64decode("".join(fs.DATA))), np.int8)
+    return {"active": raw[:n], "all": raw[n:]}
+
+
 def get_split(d, cohort="active", seed=42):
+    fx = _fixed_split(len(d["y"])) if seed == 42 else None
+    if fx is not None:
+        lab = fx[cohort]
+        return np.where(lab == 1)[0], np.where(lab == 2)[0], np.where(lab == 3)[0]
     sp = build_cohort_splits(d, seed)
     return sp[f"{cohort}_train"], sp[f"{cohort}_val"], sp[f"{cohort}_test"]
 
@@ -86,7 +113,7 @@ def build_matrix(X, M):
     """Vectorised: (N,T,F) counts + (N,T) mask -> (N, 5*F+1) summary matrix.
     Per feature (log1p scale): total, weekly mean, last real week,
     least-squares trend over the real weeks, share of weeks with activity.
-    Assumes real weeks are contiguous from week 0 (true for OULAD + v3 output)."""
+    Assumes real weeks are contiguous from week 0 (true for OULAD + v1 output)."""
     X = np.clip(np.asarray(X, np.float64), 0, None)
     M = np.asarray(M, np.float64)
     N, T, F = X.shape

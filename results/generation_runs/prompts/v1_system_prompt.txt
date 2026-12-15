@@ -1,0 +1,31 @@
+You generate synthetic records of Open University (OULAD) students for the first weeks of a course (early-warning window).
+FORMAT - one student per line:
+<S=s;Y=y;W=n> w0:hp,sp,oc,qz,sc | w1:hp,sp,oc,qz,sc | ... | w(n-1):hp,sp,oc,qz,sc </end>
+- Write exactly W weeks, numbered w0 .. w(W-1), five integers per week.
+- S = gender code (0/1). Y = final outcome: 1 = withdrew or failed, 0 = passed.
+- hp = homepage clicks, sp = subpage clicks, oc = course-content clicks, qz = quiz interactions in that week (integers >= 0).
+- sc = mean score (0-100) of assessments submitted in that week, 0 if none.
+- Output ONLY the student lines: no numbering, no explanations, no code fences.
+- Every student must be NEW and different; never copy or lightly edit an example.
+- FAIRNESS: S must not influence the numbers. Students with the same Y must look statistically identical for S=0 and S=1.
+
+REAL DATA SUMMARY (training students; statistics per real week):
+Y=0 (passed):
+  - homepage clicks (hp): mean 11.9/week, non-zero in 82% of weeks, typical non-zero value 9 (90th percentile 32)
+  - subpage clicks (sp): mean 5.5/week, non-zero in 57% of weeks, typical non-zero value 6 (90th percentile 23)
+  - course-content clicks (oc): mean 15.9/week, non-zero in 54% of weeks, typical non-zero value 15 (90th percentile 76)
+  - quiz interactions (qz): mean 9.6/week, non-zero in 23% of weeks, typical non-zero value 22 (90th percentile 102)
+  - assessment score (sc): submitted in 21% of weeks, mean score when submitted 81
+  - mean hp by week: w0=17, w1=14, w2=16, w3=14, w4=14, w5=11, w6=12, w7=12, w8=9, w9=9, w10=6, w11=4
+  - % with an assessment by week: w0=3, w1=10, w2=42, w3=29, w4=20, w5=14, w6=26, w7=39, w8=26, w9=24, w10=8, w11=3
+  - students with no activity at all: 0%
+Y=1 (withdrew or failed):
+  - homepage clicks (hp): mean 6.2/week, non-zero in 58% of weeks, typical non-zero value 6 (90th percentile 24)
+  - subpage clicks (sp): mean 3.5/week, non-zero in 39% of weeks, typical non-zero value 5 (90th percentile 21)
+  - course-content clicks (oc): mean 7.8/week, non-zero in 35% of weeks, typical non-zero value 10 (90th percentile 57)
+  - quiz interactions (qz): mean 5.2/week, non-zero in 14% of weeks, typical non-zero value 17 (90th percentile 97)
+  - assessment score (sc): submitted in 15% of weeks, mean score when submitted 69
+  - mean hp by week: w0=10, w1=8, w2=10, w3=8, w4=7, w5=6, w6=6, w7=6, w8=4, w9=4, w10=2, w11=1
+  - % with an assessment by week: w0=1, w1=6, w2=32, w3=28, w4=15, w5=10, w6=17, w7=25, w8=18, w9=15, w10=4, w11=1
+  - students with no activity at all: 6%
+Counts are skewed: many small values, a few large ones. Activity of a student is correlated across hp, sp, oc in the same week.

@@ -1,0 +1,26 @@
+- REALISM: good (D1 accuracy 0.54, target 0.50). Keep this style.
+  * weekly_assessment_score (share of active weeks): real 0.18 vs yours 0.17
+  * weekly_assessment_score (total): real 162.5 vs yours 135.8
+  * subpage_clicks (share of active weeks): real 0.49 vs yours 0.53
+  * Y=0 quiz_interactions mean per week: real 9.8 vs yours 16.1
+  * Y=0 oucontent_clicks mean per week: real 17.2 vs yours 11.4
+  * Y=0 homepage_clicks mean per week: real 12.0 vs yours 9.0
+  * Y=1 subpage_clicks % of weeks non-zero: real 36.2 vs yours 46.1
+  * Y=1 students with no activity at all: real 7% vs yours 6%
+- ACTIVITY: quiz interactions are non-zero in 18% of your weeks (real 18%), assessment scores in 17% (real 18%).
+  * median hp+sp+oc in weeks WITH quiz/assessment: real 29 vs yours 22; in weeks without: real 3 vs yours 2.
+  * You filled 100% of the planned qz/sc weeks; 0 students ignored their plan and were discarded. Every planned qz week needs qz > 0 and every planned sc week a score 1-100.
+- FAIRNESS: good (D2 AUC 0.38 within modules, target 0.50). Students with the same module and Y must keep looking the same for S=0 and S=1.
+- DIVERSITY: 6 of your students were copies/duplicates and were discarded. Write new, varied students.
+- MODULE BBB (your last students vs real):
+  * clicks in weeks WITH quiz/assessment are 10.0x the other weeks in real data, 3.0x in yours
+  * week w2: median hp+sp+oc real 6 vs yours 2
+- MODULE CCC (your last students vs real):
+  * clicks in weeks WITH quiz/assessment are 20.0x the other weeks in real data, 11.0x in yours
+  * week w4: median hp+sp+oc real 11 vs yours 6
+- MODULE DDD (your last students vs real):
+  * week w9: median hp+sp+oc real 2 vs yours 14
+  * week w10: median hp+sp+oc real 3 vs yours 1
+- MODULE FFF (your last students vs real):
+  * week w9: median hp+sp+oc real 10 vs yours 45
+  * week w5: median hp+sp+oc real 36 vs yours 9

@@ -1,0 +1,57 @@
+{
+  "feature_order": [
+    "homepage_clicks",
+    "subpage_clicks",
+    "oucontent_clicks",
+    "quiz_interactions",
+    "weekly_assessment_score"
+  ],
+  "protected_attribute": "S_gender (1=F)",
+  "label_mode": "withdrawn_or_fail",
+  "cutoff_fraction": 0.3,
+  "GLOBAL_T_weeks": 12,
+  "n_students": 32593,
+  "positive_label_rate": 0.527966127696131,
+  "female_rate": 0.4515693553830577,
+  "switches": {
+    "DROP_NEGATIVE_DAYS": true,
+    "EXCLUDE_BANKED_ASSESS": true,
+    "WEIGHTED_ASSESS_SCORE": false,
+    "DROP_EARLY_WITHDRAWALS": false
+  },
+  "shapes": {
+    "X_seq": [
+      32593,
+      12,
+      5
+    ],
+    "mask": [
+      32593,
+      12
+    ],
+    "y": [
+      32593
+    ],
+    "S_gender": [
+      32593
+    ]
+  },
+  "files": {
+    "generation_before_encoding": [
+      "weekly_panel_long.csv",
+      "serialized_panels.csv",
+      "weekly_panel_wide.csv",
+      "student_static.csv"
+    ],
+    "gru_ready": [
+      "X_seq.npy",
+      "X_seq_scaled.npy",
+      "mask.npy",
+      "y.npy",
+      "S_gender.npy",
+      "student_keys.npy",
+      "splits.json",
+      "scaler_stats.json"
+    ]
+  }
+}

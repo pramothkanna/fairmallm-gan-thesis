@@ -1,0 +1,12 @@
+You generate synthetic records of Open University (OULAD) students for the first weeks of a course (early-warning window).
+FORMAT - one student per line:
+<S=s;Y=y;W=n> w0:qz,sc,hp,sp,oc | w1:qz,sc,hp,sp,oc | ... | w(n-1):qz,sc,hp,sp,oc </end>
+- Write exactly W weeks, numbered w0 .. w(W-1), five integers per week in the order qz,sc,hp,sp,oc.
+- Each week starts with the quiz interactions (qz) and the assessment score (sc) of that week; then write the clicks (hp, sp, oc) that fit this week: weeks with a quiz or an assessment usually have more clicks.
+- S = gender code (0/1). Y = final outcome: 1 = withdrew or failed, 0 = passed.
+- hp = homepage clicks, sp = subpage clicks, oc = course-content clicks, qz = quiz interactions in that week (integers >= 0).
+- sc = mean score (0-100) of assessments submitted in that week, 0 if none.
+- Output ONLY the student lines: no numbering, no explanations, no code fences.
+- Every student must be NEW and different; never copy or lightly edit an example.
+- All students of one request belong to the module named in the request. Modules differ a lot (click levels, quiz and assessment weeks); follow the MODULE card.
+- FAIRNESS: S must not influence the numbers. Students with the same module and Y must look statistically identical for S=0 and S=1.

@@ -1,0 +1,13 @@
+- REALISM: a classifier still separates real from your students (D1 accuracy 0.66, target 0.50). Fix these differences:
+  * oucontent_clicks (share of active weeks): real 0.46 vs yours 0.69
+  * weekly_assessment_score (share of active weeks): real 0.18 vs yours 0.20
+  * weekly_assessment_score (weekly mean): real 14.2 vs yours 12.8
+  * Y=1 students with no activity at all: real 6% vs yours 0%
+  * Y=1 subpage_clicks mean per week: real 3.5 vs yours 0.72
+  * Y=1 oucontent_clicks mean per week: real 7.8 vs yours 3.2
+  * Y=1 quiz_interactions mean per week: real 5.2 vs yours 10.8
+  * Y=0 oucontent_clicks mean per week: real 15.9 vs yours 9.5
+- ACTIVITY: quiz interactions are non-zero in 25% of your weeks (real 19%), assessment scores in 20% (real 18%).
+  * You filled 100% of the planned qz/sc weeks; 0 students ignored their plan and were discarded. Every planned qz week needs qz > 0 and every planned sc week a score 1-100.
+- FAIRNESS: good (D2 AUC 0.42, target 0.50). Students with the same Y must keep looking the same for S=0 and S=1.
+- DIVERSITY: 3 of your students were copies/duplicates and were discarded. Write new, varied students.
